@@ -72,24 +72,28 @@ export default function RegisterClient() {
   const agreements = [
     {
       field: 'hasReadBook',
+      ariaLabel: 'I have read or am familiar with Relationship Fitness by Thomas Marks',
       label: (
         <>I have read or am familiar with <em>Relationship Fitness</em> by Thomas Marks</>
       ),
     },
     {
       field: 'understandsFramework',
+      ariaLabel: 'I understand the Six Pillars of Relationship Fitness framework',
       label: 'I understand the Six Pillars of Relationship Fitness framework',
     },
     {
       field: 'agreesToGuidelines',
+      ariaLabel: 'I agree to the Community Guidelines',
       label: (
-        <><Link href="/guidelines" style={{ color: 'var(--color-primary)' }}>Community Guidelines</Link> — I agree to conduct myself with integrity on this platform</>
+        <>I agree to the <Link href="/p/community-guidelines" style={{ color: 'var(--color-primary)' }}>Community Guidelines</Link> and will conduct myself with integrity on this platform</>
       ),
     },
     {
       field: 'agreesToTerms',
+      ariaLabel: 'I agree to the Terms of Service',
       label: (
-        <><Link href="/terms" style={{ color: 'var(--color-primary)' }}>Terms of Service</Link> — I agree to the Terms of Service</>
+        <>I agree to the <Link href="/p/terms-of-service" style={{ color: 'var(--color-primary)' }}>Terms of Service</Link></>
       ),
     },
   ]
@@ -112,7 +116,7 @@ export default function RegisterClient() {
                   Create Your Account
                 </h1>
                 <p style={{ color: 'var(--color-slate)' }}>
-                  Tier 1 access is free until 11/11/2026. No credit card required.
+                  Join free. No credit card required.
                 </p>
               </div>
 
@@ -135,10 +139,12 @@ export default function RegisterClient() {
                   {/* Name row */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)' }}>
                     <div className="form-group">
-                      <label className="form-label">First Name</label>
+                      <label className="form-label" htmlFor="register-firstName">First Name</label>
                       <input
                         type="text"
                         className="form-input"
+                        id="register-firstName"
+                        name="firstName"
                         value={form.firstName}
                         onChange={e => { update('firstName', e.target.value); setError(null) }}
                         placeholder="Thomas"
@@ -147,10 +153,12 @@ export default function RegisterClient() {
                       />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Last Name</label>
+                      <label className="form-label" htmlFor="register-lastName">Last Name</label>
                       <input
                         type="text"
                         className="form-input"
+                        id="register-lastName"
+                        name="lastName"
                         value={form.lastName}
                         onChange={e => { update('lastName', e.target.value); setError(null) }}
                         placeholder="Marks"
@@ -162,10 +170,12 @@ export default function RegisterClient() {
 
                   {/* Email */}
                   <div className="form-group">
-                    <label className="form-label">Email Address</label>
+                    <label className="form-label" htmlFor="register-email">Email Address</label>
                     <input
                       type="email"
                       className="form-input"
+                      id="register-email"
+                      name="email"
                       value={form.email}
                       onChange={e => { update('email', e.target.value); setError(null) }}
                       placeholder="you@example.com"
@@ -176,12 +186,14 @@ export default function RegisterClient() {
 
                   {/* Password */}
                   <div className="form-group">
-                    <label className="form-label">Password</label>
+                    <label className="form-label" htmlFor="register-password">Password</label>
                     <div style={{ position: 'relative' }}>
                       <input
                         type={showPassword ? 'text' : 'password'}
                         className="form-input"
                         style={{ paddingRight: '44px' }}
+                        id="register-password"
+                        name="password"
                         value={form.password}
                         onChange={e => { update('password', e.target.value); setError(null) }}
                         placeholder="At least 8 characters"
@@ -191,6 +203,7 @@ export default function RegisterClient() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(v => !v)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
                         style={{
                           position: 'absolute', right: '12px', top: '50%',
                           transform: 'translateY(-50%)', background: 'none',
@@ -205,10 +218,12 @@ export default function RegisterClient() {
 
                   {/* Confirm Password */}
                   <div className="form-group">
-                    <label className="form-label">Confirm Password</label>
+                    <label className="form-label" htmlFor="register-confirmPassword">Confirm Password</label>
                     <input
                       type="password"
                       className="form-input"
+                      id="register-confirmPassword"
+                      name="confirmPassword"
                       value={form.confirmPassword}
                       onChange={e => { update('confirmPassword', e.target.value); setError(null) }}
                       placeholder="Re-enter your password"
@@ -228,9 +243,12 @@ export default function RegisterClient() {
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--color-border-subtle)',
                   }}>
-                    {agreements.map(({ field, label }) => (
-                      <label key={field} style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start', cursor: 'pointer' }}>
+                    {agreements.map(({ field, label, ariaLabel }) => (
+                      <label key={field} htmlFor={`register-${field}`} style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start', cursor: 'pointer' }}>
                         <input
+                          id={`register-${field}`}
+                          name={field}
+                          aria-label={ariaLabel}
                           type="checkbox"
                           checked={form[field as keyof typeof form] as boolean}
                           onChange={e => update(field, e.target.checked)}

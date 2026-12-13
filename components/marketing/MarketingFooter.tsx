@@ -49,7 +49,6 @@ export default function MarketingFooter() {
             {[
               { href: `${APP_URL}/login`, label: 'Sign In' },
               { href: `${APP_URL}/pricing`, label: 'Membership' },
-              { href: `${APP_URL}/alignment-stories`, label: 'Stories' },
             ].map(l => (
               <a key={l.href} href={l.href} style={{ display: 'block', color: '#6B7280', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px' }}>
                 {l.label}
@@ -61,9 +60,9 @@ export default function MarketingFooter() {
           <div>
             <p style={{ color: '#111827', fontWeight: 600, fontSize: '0.8rem', marginBottom: '16px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Legal</p>
             {[
-              { href: `${APP_URL}/terms`, label: 'Terms of Service' },
-              { href: `${APP_URL}/privacy`, label: 'Privacy Policy' },
-              { href: `${APP_URL}/guidelines`, label: 'Community Guidelines' },
+              { href: `${APP_URL}/p/terms-of-service`, label: 'Terms of Service' },
+              { href: `${APP_URL}/p/privacy-policy`, label: 'Privacy Policy' },
+              { href: `${APP_URL}/p/community-guidelines`, label: 'Community Guidelines' },
             ].map(l => (
               <a key={l.href} href={l.href} style={{ display: 'block', color: '#6B7280', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px' }}>
                 {l.label}

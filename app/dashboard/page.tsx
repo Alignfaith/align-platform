@@ -37,7 +37,7 @@ function SubscriptionSuccessBanner() {
     )
 }
 
-const SHARE_TEXT = "I'm using ALIGN — a faith-centered relationship readiness platform built on the Six Pillars. Tier 1 membership is free until 11/11/26. Join here: https://app.alignfaith.com/register"
+const SHARE_TEXT = "I'm using ALIGN, a faith centered relationship readiness platform built on the Six Pillars. It's free to join. Sign up here: https://app.alignfaith.com/register"
 
 function ShareButton() {
     const [copied, setCopied] = useState(false)

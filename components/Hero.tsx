@@ -42,7 +42,7 @@ export default function Hero() {
                             <Link href="/register" className="btn btn--primary btn--lg">
                                 Get Started Free
                             </Link>
-                            <Link href="/framework" className="btn btn--outline-white btn--lg">
+                            <Link href="/p/the-framework" className="btn btn--outline-white btn--lg">
                                 Explore the Six Pillars
                             </Link>
                         </div>

@@ -18,15 +18,13 @@ export default function Header() {
         { href: '/', label: 'Home' },
         { href: '/pricing', label: 'Membership' },
         { href: '/dashboard', label: 'Dashboard' },
-        { href: '/alignment-stories', label: 'Stories' },
         { href: '/messages', label: 'Messages' },
-        { href: '/about', label: 'About' },
+        { href: '/p/about', label: 'About' },
     ] : [
         { href: '/', label: 'Home' },
         { href: '/pricing', label: 'Membership' },
-        { href: '/alignment-stories', label: 'Stories' },
-        { href: '/framework', label: 'Framework' },
-        { href: '/about', label: 'About' },
+        { href: '/p/the-framework', label: 'Framework' },
+        { href: '/p/about', label: 'About' },
     ]
 
     return (

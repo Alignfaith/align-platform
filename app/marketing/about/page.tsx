@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'About | ALIGN',
+  title: 'About',
   description: 'Thomas Marks built ALIGN after years of ministry, counseling, and a conviction that most Christians enter relationships unprepared. Learn the mission behind the platform.',
   openGraph: {
     title: 'About ALIGN',

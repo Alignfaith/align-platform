@@ -9,6 +9,17 @@ const MARKETING_ROUTES = ['/', '/about', '/framework', '/book', '/join']
 
 // Routes that require a fully complete profile (isComplete: true).
 // Listed as prefixes — anything under these paths is gated.
+// Older duplicate pages. Each one now lives at a single public URL served
+// by the editable page system under /p/, so send old links there.
+const CANONICAL_REDIRECTS: Record<string, string> = {
+  '/about': '/p/about',
+  '/framework': '/p/the-framework',
+  '/guidelines': '/p/community-guidelines',
+  '/terms': '/p/terms-of-service',
+  '/privacy': '/p/privacy-policy',
+  '/faq': '/p/faq',
+}
+
 const GATED_PREFIXES = [
   '/matches',
   '/messages',
@@ -54,6 +65,14 @@ export async function middleware(req: NextRequest) {
   // Block direct access to /marketing/* from app subdomain (keep it internal)
   if (pathname.startsWith('/marketing')) {
     return NextResponse.redirect(new URL('/', req.url))
+  }
+
+  // ── Duplicate page redirects (app host only) ──────────────────────────────────
+  const canonicalPath = CANONICAL_REDIRECTS[pathname.replace(/\/$/, '')]
+  if (canonicalPath) {
+    const url = req.nextUrl.clone()
+    url.pathname = canonicalPath
+    return NextResponse.redirect(url, 308)
   }
 
   // ── Onboarding gate ──────────────────────────────────────────────────────────

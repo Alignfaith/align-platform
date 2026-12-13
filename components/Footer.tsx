@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SixPillarsFooterLink from '@/components/SixPillarsFooterLink'
 
 export default function Footer() {
     const currentYear = new Date().getFullYear()
@@ -29,7 +30,7 @@ export default function Footer() {
                         <h4 className="footer__section-title">Resources</h4>
                         <ul className="footer__links">
                             <li><Link href="/book" className="footer__link">The Book</Link></li>
-                            <li><Link href="/pillars" className="footer__link">Six Pillars</Link></li>
+                            <li><SixPillarsFooterLink /></li>
                             <li><Link href="/p/faq" className="footer__link">FAQ</Link></li>
                             <li><Link href="/contact" className="footer__link">Contact</Link></li>
                         </ul>
