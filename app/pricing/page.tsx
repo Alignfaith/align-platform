@@ -7,7 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
-    title: 'Membership Plans | Christian Dating Platform',
+    title: 'Membership Plans',
     description: 'Join ALIGN free or upgrade to connect with Christian singles prepared for biblical relationships. Every paid plan includes Relationship Fitness by Thomas Marks.',
     alternates: { canonical: 'https://app.alignfaith.com/pricing' },
     openGraph: {

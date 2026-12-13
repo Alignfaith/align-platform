@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
@@ -31,6 +32,11 @@ const testimonials = [
         location: "Chicago, IL",
     },
 ]
+
+export const metadata: Metadata = {
+  title: 'Relationship Fitness by Thomas Marks',
+  description: 'The book behind ALIGN. Thomas Marks walks you through the Six Pillars of Relationship Fitness.',
+}
 
 export default function BookPage() {
     return (

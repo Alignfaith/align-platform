@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) return {}
 
   return {
-    title: `${page.title} | ALIGN`,
+    title: page.title,
     description: page.description || undefined,
   }
 }
